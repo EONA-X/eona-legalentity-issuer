@@ -2,7 +2,7 @@ package org.eonax.edc.legalperson.api;
 
 import io.restassured.common.mapper.TypeRef;
 import io.restassured.specification.RequestSpecification;
-import org.eclipse.edc.identityhub.api.Versions;
+
 import org.eclipse.edc.junit.annotations.ApiTest;
 import org.eclipse.edc.spi.query.Criterion;
 import org.eclipse.edc.spi.query.QuerySpec;
@@ -42,7 +42,7 @@ class LegalPersonAttestationApiControllerTest extends RestControllerTestBase {
     private RequestSpecification baseRequest() {
         var participant = Base64.getUrlEncoder().encodeToString(PARTICIPANT_ID.getBytes());
         return given()
-                .baseUri("http://localhost:" + port + Versions.UNSTABLE + "/participants/" + participant + "/attestation-legal-person")
+                .baseUri("http://localhost:" + port + ApiVersion.PATH + "/participants/" + participant + "/attestation-legal-person")
                 .when();
     }
 

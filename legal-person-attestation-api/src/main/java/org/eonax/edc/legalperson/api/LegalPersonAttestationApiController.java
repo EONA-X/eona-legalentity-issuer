@@ -9,7 +9,6 @@ import jakarta.ws.rs.Path;
 import jakarta.ws.rs.PathParam;
 import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.core.Response;
-import org.eclipse.edc.identityhub.api.Versions;
 import org.eclipse.edc.spi.query.QuerySpec;
 import org.eonax.edc.legalperson.spi.LegalPersonAttestation;
 import org.eonax.edc.legalperson.spi.LegalPersonAttestationStore;
@@ -24,7 +23,7 @@ import static org.eclipse.edc.web.spi.exception.ServiceResultHandler.exceptionMa
 
 @Consumes(APPLICATION_JSON)
 @Produces(APPLICATION_JSON)
-@Path(Versions.UNSTABLE + "/participants/{participantContextId}/attestation-legal-person")
+@Path(ApiVersion.PATH + "/participants/{participantContextId}/attestation-legal-person")
 public class LegalPersonAttestationApiController implements LegalPersonAttestationAdminApi {
 
     private final LegalPersonAttestationStore store;
