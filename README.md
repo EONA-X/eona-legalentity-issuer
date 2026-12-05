@@ -12,7 +12,7 @@ Design: two ADRs, "Shared issuer-service module for the Gaia-X-shaped legal iden
 |---|---|
 | `legal-person-attestation-spi` | `LegalPersonAttestation`, `LegalPersonAttestationStore`, `RegistrationNumberType`; test fixtures with the store contract |
 | `legal-person-attestation-api` | Admin API on the `ISSUERADMIN` context, validation, in-memory default store, credential definition template (`credential-definitions/legal-person.json`) |
-| `legal-person-attestation-store-sql` | Postgres store, `legal-person-attestation-schema.sql` (bootstrapper), Flyway file `db/migration/legal-person/V1__legal_person_attestation.sql` |
+| `legal-person-attestation-store-sql` | Postgres store, `legal-person-attestation-schema.sql` (bootstrapper), Flyway DDL copy `legal-person/legal-person-attestation.sql` |
 
 Group id `org.eona-x.edc`, packages `org.eonax.edc.legalperson`. Only `org.eclipse.edc` SPI is used.
 
@@ -28,7 +28,7 @@ Group id `org.eona-x.edc`, packages `org.eonax.edc.legalperson`. Only `org.eclip
 
 `credentialSubject.id` is set by the issuer service to the holder DID and is not mapped. The values are declarative: nothing checks them against a registry.
 
-There is one row per holder (`UNIQUE(holder_id)`): the database attestation source reads a single row per holder. `holder_id` is the participant DID.
+There is one row per holder (`UNIQUE(holder_id)`): the database attestation source reads a single row per holder. `holder_id` must equal the `holderId` of the issuer `Holder` (`POST .../holders`), which is not necessarily its DID. `credentialSubject.id` is the DID of that holder.
 
 ## Admin API
 
@@ -40,6 +40,8 @@ There is one row per holder (`UNIQUE(holder_id)`): the database attestation sour
 | `PUT` | `/` | `204` | `400`, `404` |
 | `DELETE` | `/{id}` | `204` | `404` |
 | `POST` | `/request` | `200`, `QuerySpec` body optional | |
+
+Required scopes: `POST` and `PUT /` and `DELETE /{id}` need `issuer-admin-api:attestation-legal-person:write`, `POST /request` needs `issuer-admin-api:attestation-legal-person:read`. A host that enables the identity hub API authorization must grant them to the admin token or role, otherwise the call is answered `403`. An endpoint without a declared scope is answered `403` on EDC 1.0.
 
 Body fields: `id`, `holderId`, `name`, `registrationNumberType`, `registrationNumberValue`, `legalAddressCountryCode`, `headquartersAddressCountryCode`. Country codes are upper case; `fr` is rejected.
 
@@ -64,10 +66,22 @@ The artifacts come from the GitLab package registry of this project, or `mavenLo
 
 SQL store settings:
 
-- `edc.sql.store.legalperson.datasource`: datasource name (default datasource if unset). The `dataSourceName` of the attestation definition must name the datasource that holds the table (`legalperson` in the template).
-- Schema: the module does not run Flyway. A deployment that manages its schema with Flyway copies `legal-person-attestation-store-sql/src/main/resources/db/migration/legal-person/V1__legal_person_attestation.sql` into its migration location; otherwise the SQL bootstrapper creates the table from `legal-person-attestation-schema.sql`.
+- `edc.sql.store.legalperson.datasource`: datasource name (`default` if unset). The same name must appear in three places:
+  1. `edc.datasource.<name>.url|user|password`: the datasource itself (for `default`: `edc.datasource.default.*`);
+  2. `edc.sql.store.legalperson.datasource=<name>`;
+  3. `dataSourceName` of the attestation definition (`legalperson` in the template).
+
+  The store fails at boot (`start()`) with a message naming `edc.sql.store.legalperson.datasource` when `<name>` is not a registered datasource. A mismatch of 3 with 1 is not detected at boot, only when a credential is issued.
+- Schema: the module does not run Flyway. A deployment that manages its schema with Flyway copies `legal-person/legal-person-attestation.sql` (at the root of the `legal-person-attestation-store-sql` jar) into its own migration location, under its own version number. The file is not under `db/migration` on purpose: Flyway scans a location recursively, so a host with `classpath:db/migration` would otherwise apply it by itself, as version 1. Do not add its directory to a Flyway location. Otherwise the SQL bootstrapper creates the table from `legal-person-attestation-schema.sql` (same DDL; a test compares the two).
+
+Embedded tests: the jars register `ServiceExtension`s (admin API, store). Keep them off the classpath of the other runtimes of the test (for example the wallet): add them to the issuer runtime only.
 
 Provision the definitions from `credential-definitions/legal-person.json` (the template of the line in use, in the `api` jar): `attestationDefinition` on `/attestations`, each `credentialDefinitions` entry on `/credentialdefinitions`, under the admin prefix of the line.
+
+## Observed credentials
+
+- EDC 1.0.0-RC9 (MDS issuer, end-to-end): format `VC2_0_JOSE`, `@context` contains only the credentials v2 context, `credentialSchema` is empty.
+- EDC 0.18.1 (dataspace-ecosystem issuer, end-to-end): `VC1_0_JWT` exercised.
 
 ## Known limits with IdentityHub 0.18.1
 
