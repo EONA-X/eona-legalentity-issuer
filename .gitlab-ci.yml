@@ -55,6 +55,9 @@ test:postgres:
 
 publish:snapshot:
   stage: publish
+  # Both lines publish the same artifactIds and rewrite the same maven-metadata.xml:
+  # running them concurrently returns 409 Conflict from the package registry.
+  resource_group: maven-publish
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
     - if: $CI_COMMIT_TAG
