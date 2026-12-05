@@ -1,0 +1,23 @@
+dependencies {
+    api(project(":legal-person-attestation-spi"))
+    implementation(libs.edc.spi.core)
+    implementation(libs.edc.spi.transaction)
+    implementation(libs.edc.spi.transaction.datasource)
+    implementation(libs.edc.core.sql)
+    implementation(libs.edc.lib.sql)
+    implementation(libs.edc.sql.bootstrapper)
+    implementation(libs.jackson.databind)
+
+    testImplementation(project(":legal-person-attestation-api"))
+    testImplementation(testFixtures(project(":legal-person-attestation-spi")))
+    testImplementation(libs.edc.core.junit)
+    testImplementation(libs.assertj)
+    testImplementation(libs.mockito.junit.jupiter)
+    testImplementation(libs.jackson.databind)
+    testImplementation(libs.postgres)
+    testImplementation(testFixtures(libs.edc.core.sql))
+    testImplementation(testFixtures(libs.edc.sql.lease))
+    testImplementation(testFixtures(libs.edc.sql.test.fixtures))
+    testImplementation(libs.junit.jupiter.params)
+    testRuntimeOnly(libs.junit.jupiter.engine)
+}
