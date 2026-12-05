@@ -2,7 +2,6 @@ package org.eonax.edc.legalperson;
 
 import org.eclipse.edc.issuerservice.spi.holder.HolderService;
 import org.eclipse.edc.runtime.metamodel.annotation.Extension;
-import org.eclipse.edc.issuerservice.spi.holder.HolderService;
 import org.eclipse.edc.runtime.metamodel.annotation.Inject;
 import org.eclipse.edc.spi.system.ServiceExtension;
 import org.eclipse.edc.spi.system.ServiceExtensionContext;
