@@ -1,0 +1,22 @@
+dependencies {
+    api(project(":legal-person-attestation-spi"))
+    implementation(libs.edc.spi.core)
+    implementation(libs.edc.spi.web)
+    implementation(libs.edc.lib.store)
+    implementation(libs.edc.identityhub.spi.core)
+    implementation(libs.edc.issuerservice.api.admin.config)
+    implementation(libs.jakarta.rsApi)
+
+    testImplementation(testFixtures(project(":legal-person-attestation-spi")))
+    testImplementation(libs.edc.lib.query)
+    testImplementation(libs.edc.tests.junit.base)
+    testImplementation(libs.edc.core.junit)
+    testImplementation(libs.restAssured)
+    testImplementation(libs.mockito.junit.jupiter)
+    testImplementation(libs.jackson.databind)
+    testImplementation(libs.edc.issuerservice.api.credentialdefinition)
+    testImplementation(libs.edc.issuerservice.api.attestation)
+    testImplementation(testFixtures(libs.edc.core.jersey))
+    testImplementation(libs.junit.jupiter.params)
+    testRuntimeOnly(libs.junit.jupiter.engine)
+}
