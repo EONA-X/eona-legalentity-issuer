@@ -7,6 +7,7 @@ dependencies {
     compileOnly(libs.edc.lib.store)
     compileOnly(libs.edc.identityhub.spi.core)
     compileOnly(libs.edc.issuerservice.api.admin.config)
+    compileOnly(libs.edc.issuerservice.spi.holder)
     compileOnly(libs.jakarta.rsApi)
 
     testImplementation(libs.edc.spi.core)
@@ -15,6 +16,7 @@ dependencies {
     testImplementation(libs.edc.lib.store)
     testImplementation(libs.edc.identityhub.spi.core)
     testImplementation(libs.edc.issuerservice.api.admin.config)
+    testImplementation(libs.edc.issuerservice.spi.holder)
     testImplementation(libs.jakarta.rsApi)
     testImplementation(testFixtures(project(":legal-person-attestation-spi")))
     testImplementation(libs.edc.lib.query)

@@ -45,3 +45,4 @@ testcontainers-postgres = { module = "org.testcontainers:postgresql", version.re
 postgres = { module = "org.postgresql:postgresql", version.ref = "postgres" }
 edc-issuerservice-api-credentialdefinition = { module = "org.eclipse.edc:credential-definition-api", version.ref = "edc" }
 edc-issuerservice-api-attestation = { module = "org.eclipse.edc:attestation-api", version.ref = "edc" }
+edc-issuerservice-spi-holder = { module = "org.eclipse.edc:issuerservice-holder-spi", version.ref = "edc" }
