@@ -36,14 +36,16 @@ There is one row per holder (`UNIQUE(holder_id)`): the database attestation sour
 
 | HTTP | Path | Success | Errors |
 |---|---|---|---|
-| `POST` | `/` | `201`, body is the stored id (the client id is kept, a UUID is generated when absent) | `400` invalid, `409` id or holder exists |
-| `PUT` | `/` | `204` | `400`, `404` |
+| `POST` | `/` | `201`, body is the stored id (the client id is kept, a UUID is generated when absent) | `400` invalid, unknown holder or `did` mismatch, `409` id or holder exists |
+| `PUT` | `/` | `204` | `400` (same cases as `POST`), `404` |
 | `DELETE` | `/{id}` | `204` | `404` |
 | `POST` | `/request` | `200`, `QuerySpec` body optional | |
 
 Required scopes: `POST` and `PUT /` and `DELETE /{id}` need `issuer-admin-api:attestation-legal-person:write`, `POST /request` needs `issuer-admin-api:attestation-legal-person:read`. A host that enables the identity hub API authorization must grant them to the admin token or role, otherwise the call is answered `403`. An endpoint without a declared scope is answered `403` on EDC 1.0.
 
-Body fields: `id`, `holderId`, `name`, `registrationNumberType`, `registrationNumberValue`, `legalAddressCountryCode`, `headquartersAddressCountryCode`. Country codes are upper case; `fr` is rejected.
+Body fields: `id`, `holderId`, `name`, `registrationNumberType`, `registrationNumberValue`, `legalAddressCountryCode`, `headquartersAddressCountryCode`, `did` (optional). Country codes are upper case; `fr` is rejected.
+
+Holder check on `POST` and `PUT`, after field validation: the holder with `holderId` must exist in the path `participantContextId` (`HolderService`), otherwise `400` `{"errors":["holder '<holderId>' not found in participant context '<participantContextId>'"]}`. If `did` is non-blank and differs from the DID of the holder, `400` `{"errors":["did '<did>' does not match the DID '<holder did>' of holder '<holderId>'"]}`. `did` is only checked, not stored. A failing holder query is answered with the mapped EDC error (`500`). Nothing is stored in these cases.
 
 ## Use
 
