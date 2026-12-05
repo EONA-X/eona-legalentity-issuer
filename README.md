@@ -1,6 +1,6 @@
 # eona-legalperson-issuer
 
-Issuer-service attestation for a Gaia-X-shaped `LegalPersonCredential`, for Eclipse EDC IdentityHub (0.18.1).
+Issuer-service attestation for a Gaia-X-shaped `LegalPersonCredential`, for Eclipse EDC IdentityHub. One source tree builds against two EDC lines: EDC 0.18.1 and EDC 1.0.0-RC9.
 
 The IdentityHub issuer service has a generic *database attestation source*: an attestation definition names a datasource and a table, and a credential definition maps columns to `credentialSubject` claims. It provides neither the rows nor an API to write them. This project provides both for the legal identity of a participant.
 
@@ -32,7 +32,7 @@ There is one row per holder (`UNIQUE(holder_id)`): the database attestation sour
 
 ## Admin API
 
-`{/v1beta}/participants/{participantContextId}/attestation-legal-person`
+`{prefix}/participants/{participantContextId}/attestation-legal-person`, prefix `/v1beta` on the 0.18 line, `/v1` on the 1.0 line
 
 | HTTP | Path | Success | Errors |
 |---|---|---|---|
@@ -45,22 +45,48 @@ Body fields: `id`, `holderId`, `name`, `registrationNumberType`, `registrationNu
 
 ## Use
 
-Add the modules to the issuer-service launcher. With the SQL store, the datasource is `edc.sql.store.legalperson.datasource` (default datasource if unset). The module does not run Flyway: a deployment that manages its schema with Flyway copies `V1__legal_person_attestation.sql` into its migration location; otherwise the bootstrapper creates the table.
+Version: `0.1.0-edc<line>-SNAPSHOT`, line `0.18` or `1.0`. EDC is `compileOnly` in the modules: the host runtime provides it, the POMs pull no EDC artifact.
 
-Provision the definitions from `credential-definitions/legal-person.json`: `attestationDefinition` on `/attestations`, each `credentialDefinitions` entry on `/credentialdefinitions`. The `dataSourceName` of the attestation definition must name the datasource that holds the table (`legalperson` in the template).
+| | EDC 0.18.1 (dataspace-ecosystem issuer service) | EDC 1.0.0-RC9 (MDS issuer) |
+|---|---|---|
+| Coordinates | `org.eona-x.edc:legal-person-attestation-{api,store-sql}:0.1.0-edc0.18-SNAPSHOT` | `org.eona-x.edc:legal-person-attestation-{api,store-sql}:0.1.0-edc1.0-SNAPSHOT` |
+| Admin path | `/v1beta/participants/{participantContextId}/attestation-legal-person` | `/v1/participants/{participantContextId}/attestation-legal-person` |
+| Credential definition template | two definitions (`VC1_0_JWT`, `VC2_0_JOSE`) | one definition, no `format`: it takes the format of the issuer DCP profile |
+
+For each host, in the issuer-service launcher:
+
+```kotlin
+runtimeOnly("org.eona-x.edc:legal-person-attestation-api:<version>")        // admin API + in-memory store
+runtimeOnly("org.eona-x.edc:legal-person-attestation-store-sql:<version>")  // optional, replaces the in-memory store
+```
+
+The artifacts come from the GitLab package registry of this project, or `mavenLocal()` after `./gradlew publishToMavenLocal` (`-PedcLine=1.0` for the 1.0 line).
+
+SQL store settings:
+
+- `edc.sql.store.legalperson.datasource`: datasource name (default datasource if unset). The `dataSourceName` of the attestation definition must name the datasource that holds the table (`legalperson` in the template).
+- Schema: the module does not run Flyway. A deployment that manages its schema with Flyway copies `legal-person-attestation-store-sql/src/main/resources/db/migration/legal-person/V1__legal_person_attestation.sql` into its migration location; otherwise the SQL bootstrapper creates the table from `legal-person-attestation-schema.sql`.
+
+Provision the definitions from `credential-definitions/legal-person.json` (the template of the line in use, in the `api` jar): `attestationDefinition` on `/attestations`, each `credentialDefinitions` entry on `/credentialdefinitions`, under the admin prefix of the line.
 
 ## Known limits with IdentityHub 0.18.1
 
 - `VC2_0_JOSE`: the 0.18.1 credential definition API has no `additionalContext` field, and the signed token carries only the credentials v2 context. `additionalContext` is signed from IdentityHub 1.0.0-RC6.
+- On the 1.0 line the credential definition DTO has `additionalContext`; the template does not set it.
 - `credentialSchema` is emitted by neither generator (0.18.1 and 1.0.0-RC9), so `jsonSchemaUrl` in the template is a placeholder that the issuer service requires but does not publish in the credential.
 - An empty `name` is mapped with `required: false`. The behaviour of the attestation source on a null column is checked in an integration test against a running issuer service, not here.
 
 ## Build
 
+The EDC line is the Gradle property `edcLine` (`0.18` by default, or `1.0`). `settings.gradle.kts` selects the version catalog: `gradle/libs.versions.toml` (0.18.1) or `gradle/libs-edc10.versions.toml` (1.0.0-RC9), with the same aliases. The base version is `baseVersion` in `gradle.properties`.
+
 ```
-./gradlew build                                   # unit tests, Java 17 target
-./gradlew test -DincludeTags=PostgresqlIntegrationTest   # Postgres store tests, need Docker (Testcontainers)
+./gradlew build                                           # EDC 0.18.1
+./gradlew -PedcLine=1.0 build                             # EDC 1.0.0-RC9
+./gradlew [-PedcLine=1.0] test -DincludeTags=PostgresqlIntegrationTest   # Postgres store tests, need Docker (Testcontainers)
 ```
+
+Code common to both lines is in `src/main`. What differs sits in `src/edc018/{java,resources}` and `src/edc10/{java,resources}` of `legal-person-attestation-api`: `ApiVersion` (path prefix) and the credential definition template. Other differences, handled in common code: the in-memory store filters with `CriterionOperatorRegistry` (`ReflectionBasedQueryResolver` is gone in 1.0), and the SQL store receives a `TypeManager` (the `AbstractSqlStore` constructor takes a Jackson 2 mapper in 0.18 and a Jackson 3 mapper in 1.0).
 
 ## Licence
 
