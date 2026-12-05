@@ -3,6 +3,7 @@ dependencies {
     // Provided by the host runtime
     compileOnly(libs.edc.spi.core)
     compileOnly(libs.edc.spi.web)
+    compileOnly(libs.edc.spi.auth)
     compileOnly(libs.edc.lib.store)
     compileOnly(libs.edc.identityhub.spi.core)
     compileOnly(libs.edc.issuerservice.api.admin.config)
@@ -10,6 +11,7 @@ dependencies {
 
     testImplementation(libs.edc.spi.core)
     testImplementation(libs.edc.spi.web)
+    testImplementation(libs.edc.spi.auth)
     testImplementation(libs.edc.lib.store)
     testImplementation(libs.edc.identityhub.spi.core)
     testImplementation(libs.edc.issuerservice.api.admin.config)

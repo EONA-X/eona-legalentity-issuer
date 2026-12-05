@@ -9,6 +9,7 @@ import jakarta.ws.rs.Path;
 import jakarta.ws.rs.PathParam;
 import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.core.Response;
+import org.eclipse.edc.api.auth.spi.RequiredScope;
 import org.eclipse.edc.spi.query.QuerySpec;
 import org.eonax.edc.legalperson.spi.LegalPersonAttestation;
 import org.eonax.edc.legalperson.spi.LegalPersonAttestationStore;
@@ -26,6 +27,10 @@ import static org.eclipse.edc.web.spi.exception.ServiceResultHandler.exceptionMa
 @Path(ApiVersion.PATH + "/participants/{participantContextId}/attestation-legal-person")
 public class LegalPersonAttestationApiController implements LegalPersonAttestationAdminApi {
 
+    // The identity hub API authorization rejects (403) an endpoint that declares no required scope.
+    public static final String WRITE_SCOPE = "issuer-admin-api:attestation-legal-person:write";
+    public static final String READ_SCOPE = "issuer-admin-api:attestation-legal-person:read";
+
     private final LegalPersonAttestationStore store;
     private final LegalPersonAttestationValidator validator;
 
@@ -35,6 +40,7 @@ public class LegalPersonAttestationApiController implements LegalPersonAttestati
     }
 
     @POST
+    @RequiredScope(WRITE_SCOPE)
     @Override
     public Response createLegalPersonAttestation(@PathParam("participantContextId") String participantContextId, LegalPersonAttestationDto dto) {
         var attestation = validated(dto);
@@ -43,6 +49,7 @@ public class LegalPersonAttestationApiController implements LegalPersonAttestati
     }
 
     @PUT
+    @RequiredScope(WRITE_SCOPE)
     @Override
     public void updateLegalPersonAttestation(@PathParam("participantContextId") String participantContextId, LegalPersonAttestationDto dto) {
         var attestation = validated(dto);
@@ -51,6 +58,7 @@ public class LegalPersonAttestationApiController implements LegalPersonAttestati
 
     @DELETE
     @Path("/{id}")
+    @RequiredScope(WRITE_SCOPE)
     @Override
     public void deleteLegalPersonAttestation(@PathParam("participantContextId") String participantContextId, @PathParam("id") String id) {
         from(store.deleteById(id)).orElseThrow(exceptionMapper(LegalPersonAttestation.class, id));
@@ -58,6 +66,7 @@ public class LegalPersonAttestationApiController implements LegalPersonAttestati
 
     @POST
     @Path("/request")
+    @RequiredScope(READ_SCOPE)
     @Override
     public Collection<LegalPersonAttestation> queryLegalPersonAttestations(@PathParam("participantContextId") String participantContextId, QuerySpec querySpec) {
         var spec = querySpec == null ? QuerySpec.Builder.newInstance().build() : querySpec;
