@@ -1,0 +1,50 @@
+{
+  "_comment": "Provision with POST /v1/participants/{participantContextId}/attestations (attestationDefinition) and /credentialdefinitions (each credentialDefinitions entry). dataSourceName must match the datasource configured for the store. jsonSchemaUrl is a placeholder: the issuer service requires jsonSchema or jsonSchemaUrl, but neither generator emits it as credentialSchema (0.18.1, 1.0.0-RC9). The credential definition has no format in 1.0.0-RC9: it takes the format of the issuer's DCP profile (one definition per credential type). credentialSubject.id is set by the issuer service to the holder DID and must not be mapped.",
+  "attestationDefinition": {
+    "id": "legal-person-attestation-def-1",
+    "attestationType": "database",
+    "configuration": {
+      "dataSourceName": "legalperson",
+      "tableName": "legal_person_attestation",
+      "idColumn": "holder_id"
+    }
+  },
+  "credentialDefinitions": [
+    {
+      "id": "legal-person-credential",
+      "credentialType": "LegalPersonCredential",
+      "attestations": [
+        "legal-person-attestation-def-1"
+      ],
+      "validity": 315360000,
+      "jsonSchemaUrl": "https://example.com/schema/legal-person-credential.json",
+      "mappings": [
+        {
+          "input": "name",
+          "output": "credentialSubject.name",
+          "required": false
+        },
+        {
+          "input": "registration_number_type",
+          "output": "credentialSubject.registrationNumber.type",
+          "required": true
+        },
+        {
+          "input": "registration_number_value",
+          "output": "credentialSubject.registrationNumber.value",
+          "required": true
+        },
+        {
+          "input": "legal_address_country_code",
+          "output": "credentialSubject.legalAddress.countryCode",
+          "required": true
+        },
+        {
+          "input": "headquarters_address_country_code",
+          "output": "credentialSubject.headquartersAddress.countryCode",
+          "required": true
+        }
+      ]
+    }
+  ]
+}

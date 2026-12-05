@@ -46,11 +46,18 @@ class CredentialDefinitionTemplateTest {
     }
 
     @Test
-    void shouldHoldTwoDefinitionsOverTheSameAttestation_withBothFormats() {
+    void shouldHoldTheDefinitionsOfTheEdcLine_overTheSameAttestation() {
+        var expectedFormats = System.getProperty("expectedCredentialFormats", "").isEmpty()
+                ? List.<String>of() : List.of(System.getProperty("expectedCredentialFormats").split(","));
         var defs = definitions();
 
-        assertThat(defs).hasSize(2);
-        assertThat(defs).extracting(d -> d.get("format").asText()).containsExactlyInAnyOrder("VC1_0_JWT", "VC2_0_JOSE");
+        if (expectedFormats.isEmpty()) {
+            // 1.0: the format comes from the issuer DCP profile, one definition
+            assertThat(defs).hasSize(1);
+            assertThat(defs).allSatisfy(d -> assertThat(d.has("format")).isFalse());
+        } else {
+            assertThat(defs).extracting(d -> d.get("format").asText()).containsExactlyInAnyOrderElementsOf(expectedFormats);
+        }
         assertThat(defs).allSatisfy(d -> {
             assertThat(d.get("credentialType").asText()).isEqualTo("LegalPersonCredential");
             assertThat(d.get("attestations")).extracting(JsonNode::asText).containsExactly("legal-person-attestation-def-1");
