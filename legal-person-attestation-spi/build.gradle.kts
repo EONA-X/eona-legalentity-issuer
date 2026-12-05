@@ -1,6 +1,8 @@
 dependencies {
-    api(libs.edc.spi.core)
+    // Provided by the host runtime
+    compileOnly(libs.edc.spi.core)
 
+    testImplementation(libs.edc.spi.core)
     testImplementation(libs.assertj)
     testImplementation(libs.junit.jupiter.api)
     testImplementation(libs.junit.jupiter.params)
