@@ -45,6 +45,6 @@ public class SqlLegalPersonAttestationStoreExtension implements ServiceExtension
         sqlSchemaBootstrapper.addStatementFromResource(dataSourceName, SCHEMA_RESOURCE);
         return new SqlLegalPersonAttestationStore(dataSourceRegistry, dataSourceName, transactionContext,
                 statements == null ? new PostgresLegalPersonAttestationStatements() : statements,
-                typeManager.getMapper(), queryExecutor);
+                typeManager, queryExecutor);
     }
 }

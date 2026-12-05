@@ -1,8 +1,8 @@
 package org.eonax.edc.legalperson.store.sql;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import org.eclipse.edc.junit.extensions.DependencyInjectionExtension;
 import org.eclipse.edc.spi.system.ServiceExtensionContext;
+import org.eclipse.edc.json.JacksonTypeManager;
 import org.eclipse.edc.spi.types.TypeManager;
 import org.eclipse.edc.sql.QueryExecutor;
 import org.eclipse.edc.sql.bootstrapper.SqlSchemaBootstrapper;
@@ -31,9 +31,7 @@ class SqlLegalPersonAttestationStoreExtensionTest {
         context.registerService(TransactionContext.class, mock(TransactionContext.class));
         context.registerService(QueryExecutor.class, mock(QueryExecutor.class));
         context.registerService(SqlSchemaBootstrapper.class, bootstrapper);
-        var typeManager = mock(TypeManager.class);
-        when(typeManager.getMapper()).thenReturn(new ObjectMapper());
-        context.registerService(TypeManager.class, typeManager);
+        context.registerService(TypeManager.class, new JacksonTypeManager());
     }
 
     @Test
