@@ -12,7 +12,7 @@ class LegalPersonAttestationValidatorTest {
     private final LegalPersonAttestationValidator validator = new LegalPersonAttestationValidator();
 
     private LegalPersonAttestationDto dto(String type, String value, String legal, String hq) {
-        return new LegalPersonAttestationDto(null, "did:web:acme", "ACME", type, value, legal, hq);
+        return new LegalPersonAttestationDto(null, "did:web:acme", "ACME", type, value, legal, hq, null);
     }
 
     @Test
@@ -22,7 +22,7 @@ class LegalPersonAttestationValidatorTest {
 
     @Test
     void shouldAcceptANullName() {
-        var dto = new LegalPersonAttestationDto(null, "did:web:acme", null, "LEI", "529900T8BM49AURSDO55", "FR", "FR");
+        var dto = new LegalPersonAttestationDto(null, "did:web:acme", null, "LEI", "529900T8BM49AURSDO55", "FR", "FR", null);
 
         assertThat(validator.validate(dto)).isEmpty();
     }
@@ -57,14 +57,14 @@ class LegalPersonAttestationValidatorTest {
 
     @Test
     void shouldRejectMissingHolderId() {
-        var dto = new LegalPersonAttestationDto(null, " ", "ACME", "VAT_ID", "FR1", "FR", "FR");
+        var dto = new LegalPersonAttestationDto(null, " ", "ACME", "VAT_ID", "FR1", "FR", "FR", null);
 
         assertThat(validator.validate(dto)).anyMatch(m -> m.contains("holderId"));
     }
 
     @Test
     void shouldReportEveryProblem() {
-        var dto = new LegalPersonAttestationDto(null, null, null, null, null, null, null);
+        var dto = new LegalPersonAttestationDto(null, null, null, null, null, null, null, null);
 
         assertThat(validator.validate(dto)).hasSize(5);
     }

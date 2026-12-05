@@ -1,9 +1,9 @@
 package org.eonax.edc.legalperson.store.sql;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import org.eclipse.edc.spi.persistence.EdcPersistenceException;
 import org.eclipse.edc.spi.query.QuerySpec;
 import org.eclipse.edc.spi.result.StoreResult;
+import org.eclipse.edc.spi.types.TypeManager;
 import org.eclipse.edc.sql.QueryExecutor;
 import org.eclipse.edc.sql.store.AbstractSqlStore;
 import org.eclipse.edc.transaction.datasource.spi.DataSourceRegistry;
@@ -33,8 +33,8 @@ public class SqlLegalPersonAttestationStore extends AbstractSqlStore implements 
 
     public SqlLegalPersonAttestationStore(DataSourceRegistry dataSourceRegistry, String dataSourceName,
                                           TransactionContext transactionContext, LegalPersonAttestationStatements statements,
-                                          ObjectMapper objectMapper, QueryExecutor queryExecutor) {
-        super(dataSourceRegistry, dataSourceName, transactionContext, objectMapper, queryExecutor);
+                                          TypeManager typeManager, QueryExecutor queryExecutor) {
+        super(dataSourceRegistry, dataSourceName, transactionContext, typeManager.getMapper(), queryExecutor);
         this.statements = statements;
     }
 

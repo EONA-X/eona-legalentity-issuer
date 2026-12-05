@@ -5,7 +5,7 @@ package org.eonax.edc.legalperson.spi;
  * There is one attestation per holder.
  *
  * @param id                              attestation id
- * @param holderId                        DID of the participant
+ * @param holderId                        holderId of the issuer Holder, not necessarily its DID
  * @param name                            legal name, may be null
  * @param registrationNumberType          type of the registration number
  * @param registrationNumberValue         value of the registration number

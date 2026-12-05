@@ -1,5 +1,6 @@
 package org.eonax.edc.legalperson;
 
+import org.eclipse.edc.issuerservice.spi.holder.HolderService;
 import org.eclipse.edc.junit.extensions.DependencyInjectionExtension;
 import org.eclipse.edc.spi.query.CriterionOperatorRegistry;
 import org.eclipse.edc.spi.system.ServiceExtensionContext;
@@ -26,6 +27,7 @@ class LegalPersonAttestationApiExtensionTest {
     void setUp(ServiceExtensionContext context) {
         context.registerService(WebService.class, webService);
         context.registerService(LegalPersonAttestationStore.class, mock(LegalPersonAttestationStore.class));
+        context.registerService(HolderService.class, mock(HolderService.class));
         context.registerService(CriterionOperatorRegistry.class, mock(CriterionOperatorRegistry.class));
     }
 

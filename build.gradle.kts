@@ -2,9 +2,12 @@ plugins {
     `java-library`
 }
 
+val edcLine = providers.gradleProperty("edcLine").getOrElse("0.18")
+val baseVersion = providers.gradleProperty("baseVersion").get()
+
 allprojects {
     group = "org.eona-x.edc"
-    version = "0.1.0-SNAPSHOT"
+    version = "$baseVersion-edc$edcLine-SNAPSHOT"
 }
 
 subprojects {
@@ -15,6 +18,15 @@ subprojects {
     tasks.withType<JavaCompile>().configureEach {
         options.release.set(17)
         options.encoding = "UTF-8"
+    }
+
+    // Line-specific sources (what cannot be common): src/edc018/{java,resources} or src/edc10/{java,resources}
+    extensions.configure<SourceSetContainer> {
+        named("main") {
+            val lineDir = if (edcLine == "1.0") "src/edc10" else "src/edc018"
+            java.srcDir("$lineDir/java")
+            resources.srcDir("$lineDir/resources")
+        }
     }
 
     extensions.configure<JavaPluginExtension> {
@@ -28,6 +40,8 @@ subprojects {
         useJUnitPlatform {
             if (include != null) includeTags(include) else excludeTags("PostgresqlIntegrationTest")
         }
+        systemProperty("expectedCredentialFormats", if (edcLine == "1.0") "" else "VC1_0_JWT,VC2_0_JOSE")
+        systemProperty("expectedApiVersion", if (edcLine == "1.0") "/v1" else "/v1beta")
         testLogging { events("failed", "skipped") }
     }
 

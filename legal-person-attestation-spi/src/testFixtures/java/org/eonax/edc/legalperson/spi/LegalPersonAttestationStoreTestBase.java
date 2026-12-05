@@ -130,6 +130,17 @@ public abstract class LegalPersonAttestationStoreTestBase {
 
             assertThat(getStore().query(spec)).extracting(LegalPersonAttestation::id).containsExactly("q2");
         }
+
+        @Test
+        void shouldSortAndPage() {
+            getStore().save(new LegalPersonAttestation("p1", "did:web:c", null, RegistrationNumberType.VAT_ID, "1", "FR", "FR"));
+            getStore().save(new LegalPersonAttestation("p2", "did:web:a", null, RegistrationNumberType.VAT_ID, "2", "FR", "FR"));
+            getStore().save(new LegalPersonAttestation("p3", "did:web:b", null, RegistrationNumberType.VAT_ID, "3", "FR", "FR"));
+
+            var spec = QuerySpec.Builder.newInstance().sortField("holderId").offset(1).limit(1).build();
+
+            assertThat(getStore().query(spec)).extracting(LegalPersonAttestation::id).containsExactly("p3");
+        }
     }
 
     @Nested

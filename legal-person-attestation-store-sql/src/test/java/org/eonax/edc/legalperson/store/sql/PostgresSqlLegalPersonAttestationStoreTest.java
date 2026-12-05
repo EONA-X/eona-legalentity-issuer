@@ -37,7 +37,7 @@ class PostgresSqlLegalPersonAttestationStoreTest extends LegalPersonAttestationS
                 extension.getDatasourceName(),
                 extension.getTransactionContext(),
                 statements,
-                new JacksonTypeManager().getMapper(),
+                new JacksonTypeManager(),
                 queryExecutor);
         try (var in = getClass().getClassLoader().getResourceAsStream("legal-person-attestation-schema.sql")) {
             extension.runQuery(new String(in.readAllBytes(), StandardCharsets.UTF_8));

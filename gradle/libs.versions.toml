@@ -14,6 +14,7 @@ postgres = "42.7.9"
 
 [libraries]
 edc-spi-core = { module = "org.eclipse.edc:core-spi", version.ref = "edc" }
+edc-spi-auth = { module = "org.eclipse.edc:auth-spi", version.ref = "edc" }
 edc-spi-web = { module = "org.eclipse.edc:web-spi", version.ref = "edc" }
 edc-spi-transaction = { module = "org.eclipse.edc:transaction-spi", version.ref = "edc" }
 edc-spi-transaction-datasource = { module = "org.eclipse.edc:transaction-datasource-spi", version.ref = "edc" }
@@ -44,3 +45,4 @@ testcontainers-postgres = { module = "org.testcontainers:postgresql", version.re
 postgres = { module = "org.postgresql:postgresql", version.ref = "postgres" }
 edc-issuerservice-api-credentialdefinition = { module = "org.eclipse.edc:credential-definition-api", version.ref = "edc" }
 edc-issuerservice-api-attestation = { module = "org.eclipse.edc:attestation-api", version.ref = "edc" }
+edc-issuerservice-spi-holder = { module = "org.eclipse.edc:issuerservice-holder-spi", version.ref = "edc" }

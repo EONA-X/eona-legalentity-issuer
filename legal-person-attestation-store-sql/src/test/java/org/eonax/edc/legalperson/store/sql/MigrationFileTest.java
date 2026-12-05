@@ -15,7 +15,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 class MigrationFileTest {
 
     private static final String SCHEMA = "legal-person-attestation-schema.sql";
-    private static final String MIGRATION = "db/migration/legal-person/V1__legal_person_attestation.sql";
+    private static final String MIGRATION = "legal-person/legal-person-attestation.sql";
     private static final Pattern COLUMN = Pattern.compile("^\\s+([a-z_]+)\\s+(?:varchar|char\\(2\\))", Pattern.MULTILINE);
 
     private static String read(String resource) throws IOException {
@@ -44,8 +44,18 @@ class MigrationFileTest {
     }
 
     @Test
-    void migrationFileName_shouldFollowTheFlywayConvention() {
-        assertThat("V1__legal_person_attestation.sql").matches("V\\d+(_\\d+)*__.+\\.sql");
+    void migrationCopy_shouldNotBeUnderADbMigrationLocation() throws IOException {
+        // Flyway scans a classpath location recursively: a host configured with classpath:db/migration would
+        // apply a script found below it, under the version of the file name, ahead of its own scripts.
+        var roots = MigrationFileTest.class.getClassLoader().getResources("db/migration");
+        while (roots.hasMoreElements()) {
+            var url = roots.nextElement();
+            try (var files = java.nio.file.Files.walk(java.nio.file.Path.of(java.net.URI.create(url.toString())))) {
+                assertThat(files.filter(java.nio.file.Files::isRegularFile)).as(url.toString()).isEmpty();
+            } catch (java.nio.file.FileSystemNotFoundException e) {
+                // a jar of a dependency: not ours
+            }
+        }
     }
 
     @Test
