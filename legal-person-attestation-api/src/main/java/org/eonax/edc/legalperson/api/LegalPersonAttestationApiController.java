@@ -10,6 +10,9 @@ import jakarta.ws.rs.PathParam;
 import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.core.Response;
 import org.eclipse.edc.api.auth.spi.RequiredScope;
+import org.eclipse.edc.issuerservice.spi.holder.HolderService;
+import org.eclipse.edc.issuerservice.spi.holder.model.Holder;
+import org.eclipse.edc.spi.query.Criterion;
 import org.eclipse.edc.spi.query.QuerySpec;
 import org.eonax.edc.legalperson.spi.LegalPersonAttestation;
 import org.eonax.edc.legalperson.spi.LegalPersonAttestationStore;
@@ -33,9 +36,11 @@ public class LegalPersonAttestationApiController implements LegalPersonAttestati
 
     private final LegalPersonAttestationStore store;
     private final LegalPersonAttestationValidator validator;
+    private final HolderService holderService;
 
-    public LegalPersonAttestationApiController(LegalPersonAttestationStore store, LegalPersonAttestationValidator validator) {
+    public LegalPersonAttestationApiController(LegalPersonAttestationStore store, LegalPersonAttestationValidator validator, HolderService holderService) {
         this.store = store;
+        this.holderService = holderService;
         this.validator = validator;
     }
 
@@ -43,7 +48,7 @@ public class LegalPersonAttestationApiController implements LegalPersonAttestati
     @RequiredScope(WRITE_SCOPE)
     @Override
     public Response createLegalPersonAttestation(@PathParam("participantContextId") String participantContextId, LegalPersonAttestationDto dto) {
-        var attestation = validated(dto);
+        var attestation = validated(participantContextId, dto);
         var saved = from(store.save(attestation)).orElseThrow(exceptionMapper(LegalPersonAttestation.class));
         return Response.status(Response.Status.CREATED).entity(saved.id()).build();
     }
@@ -52,7 +57,7 @@ public class LegalPersonAttestationApiController implements LegalPersonAttestati
     @RequiredScope(WRITE_SCOPE)
     @Override
     public void updateLegalPersonAttestation(@PathParam("participantContextId") String participantContextId, LegalPersonAttestationDto dto) {
-        var attestation = validated(dto);
+        var attestation = validated(participantContextId, dto);
         from(store.update(attestation)).orElseThrow(exceptionMapper(LegalPersonAttestation.class, attestation.id()));
     }
 
@@ -73,7 +78,7 @@ public class LegalPersonAttestationApiController implements LegalPersonAttestati
         return store.query(spec).toList();
     }
 
-    private LegalPersonAttestation validated(LegalPersonAttestationDto dto) {
+    private LegalPersonAttestation validated(String participantContextId, LegalPersonAttestationDto dto) {
         if (dto == null) {
             throw badRequest(java.util.List.of("request body is required"));
         }
@@ -81,6 +86,7 @@ public class LegalPersonAttestationApiController implements LegalPersonAttestati
         if (!errors.isEmpty()) {
             throw badRequest(errors);
         }
+        checkHolder(participantContextId, dto);
         return new LegalPersonAttestation(
                 dto.id(),
                 dto.holderId(),
@@ -89,6 +95,20 @@ public class LegalPersonAttestationApiController implements LegalPersonAttestati
                 dto.registrationNumberValue(),
                 dto.legalAddressCountryCode(),
                 dto.headquartersAddressCountryCode());
+    }
+
+    private void checkHolder(String participantContextId, LegalPersonAttestationDto dto) {
+        var query = QuerySpec.Builder.newInstance()
+                .filter(new Criterion("holderId", "=", dto.holderId()))
+                .filter(new Criterion("participantContextId", "=", participantContextId))
+                .build();
+        var holders = holderService.queryHolders(query).orElseThrow(exceptionMapper(Holder.class, dto.holderId()));
+        var holder = holders.stream().findFirst().orElseThrow(() -> badRequest(java.util.List.of(
+                "holder '%s' not found in participant context '%s'".formatted(dto.holderId(), participantContextId))));
+        if (dto.did() != null && !dto.did().isBlank() && !dto.did().equals(holder.getDid())) {
+            throw badRequest(java.util.List.of("did '%s' does not match the DID '%s' of holder '%s'"
+                    .formatted(dto.did(), holder.getDid(), dto.holderId())));
+        }
     }
 
     private BadRequestException badRequest(java.util.List<String> errors) {

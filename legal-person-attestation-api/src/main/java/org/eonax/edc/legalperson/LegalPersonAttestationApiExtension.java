@@ -1,6 +1,8 @@
 package org.eonax.edc.legalperson;
 
+import org.eclipse.edc.issuerservice.spi.holder.HolderService;
 import org.eclipse.edc.runtime.metamodel.annotation.Extension;
+import org.eclipse.edc.issuerservice.spi.holder.HolderService;
 import org.eclipse.edc.runtime.metamodel.annotation.Inject;
 import org.eclipse.edc.spi.system.ServiceExtension;
 import org.eclipse.edc.spi.system.ServiceExtensionContext;
@@ -22,6 +24,9 @@ public class LegalPersonAttestationApiExtension implements ServiceExtension {
     @Inject
     private LegalPersonAttestationStore attestationStore;
 
+    @Inject
+    private HolderService holderService;
+
     @Override
     public String name() {
         return NAME;
@@ -29,6 +34,6 @@ public class LegalPersonAttestationApiExtension implements ServiceExtension {
 
     @Override
     public void initialize(ServiceExtensionContext context) {
-        webService.registerResource(ISSUERADMIN, new LegalPersonAttestationApiController(attestationStore, new LegalPersonAttestationValidator()));
+        webService.registerResource(ISSUERADMIN, new LegalPersonAttestationApiController(attestationStore, new LegalPersonAttestationValidator(), holderService));
     }
 }
