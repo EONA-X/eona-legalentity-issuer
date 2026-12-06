@@ -6,7 +6,8 @@
     "configuration": {
       "dataSourceName": "legalperson",
       "tableName": "legal_person_attestation",
-      "idColumn": "holder_id"
+      "idColumn": "holder_id",
+      "required": true
     }
   },
   "credentialDefinitions": [

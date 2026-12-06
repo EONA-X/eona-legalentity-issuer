@@ -46,3 +46,6 @@ postgres = { module = "org.postgresql:postgresql", version.ref = "postgres" }
 edc-issuerservice-api-credentialdefinition = { module = "org.eclipse.edc:credential-definition-api", version.ref = "edc" }
 edc-issuerservice-api-attestation = { module = "org.eclipse.edc:attestation-api", version.ref = "edc" }
 edc-issuerservice-spi-holder = { module = "org.eclipse.edc:issuerservice-holder-spi", version.ref = "edc" }
+edc-issuerservice-db-attestations = { module = "org.eclipse.edc:issuerservice-database-attestations", version.ref = "edc" }
+edc-issuerservice-issuance = { module = "org.eclipse.edc:issuerservice-issuance", version.ref = "edc" }
+edc-issuerservice-issuance-spi = { module = "org.eclipse.edc:issuerservice-issuance-spi", version.ref = "edc" }

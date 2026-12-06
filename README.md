@@ -90,7 +90,8 @@ Provision the definitions from `credential-definitions/legal-person.json` (the t
 - `VC2_0_JOSE`: the 0.18.1 credential definition API has no `additionalContext` field, and the signed token carries only the credentials v2 context. `additionalContext` is signed from IdentityHub 1.0.0-RC6.
 - On the 1.0 line the credential definition DTO has `additionalContext`; the template does not set it.
 - `credentialSchema` is emitted by neither generator (0.18.1 and 1.0.0-RC9), so `jsonSchemaUrl` in the template is a placeholder that the issuer service requires but does not publish in the credential.
-- An empty `name` is mapped with `required: false`. The behaviour of the attestation source on a null column is checked in an integration test against a running issuer service, not here.
+- An empty `name` is mapped with `required: false`: the attestation source returns the null column, the claims mapper writes nothing, and the credential has no `name` claim (checked in `integration-tests` on both lines, against Postgres).
+- A holder without attestation row. The template sets `required: true` on the attestation definition. IdentityHub 1.0 then refuses the issuance with a failure naming the holder. IdentityHub 0.18.1 ignores the flag: the source returns a null result and the pipeline calls `putAll` on it, so the issuance process fails with a `NullPointerException` (read in the 0.18.1 source, not run end to end). On both lines, create the row before the holder asks for the credential.
 
 ## Build
 

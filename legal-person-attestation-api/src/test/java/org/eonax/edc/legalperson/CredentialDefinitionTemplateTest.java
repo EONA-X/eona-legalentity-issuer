@@ -46,6 +46,14 @@ class CredentialDefinitionTemplateTest {
     }
 
     @Test
+    void attestationDefinition_shouldBeRequired_soAHolderWithoutRowIsRefused() {
+        var configuration = template.get("attestationDefinition").get("configuration");
+
+        assertThat(configuration.get("required")).as("configuration.required").isNotNull();
+        assertThat(configuration.get("required").asBoolean()).isTrue();
+    }
+
+    @Test
     void shouldHoldTheDefinitionsOfTheEdcLine_overTheSameAttestation() {
         var expectedFormats = System.getProperty("expectedCredentialFormats", "").isEmpty()
                 ? List.<String>of() : List.of(System.getProperty("expectedCredentialFormats").split(","));
