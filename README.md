@@ -14,7 +14,7 @@ Design: two ADRs, "Shared issuer-service module for the Gaia-X-shaped legal iden
 | `legal-person-attestation-api` | Admin API on the `ISSUERADMIN` context, validation, in-memory default store, credential definition template (`credential-definitions/legal-person.json`) |
 | `legal-person-attestation-store-sql` | Postgres store, `legal-person-attestation-schema.sql` (bootstrapper), Flyway DDL copy `legal-person/legal-person-attestation.sql` |
 
-Group id `org.eona-x.edc`, packages `org.eonax.edc.legalperson`. Only `org.eclipse.edc` SPI is used.
+Group id `eu.eona-x.edc`, packages `org.eonax.edc.legalperson`. Only `org.eclipse.edc` SPI is used.
 
 ## Claims
 
@@ -53,15 +53,15 @@ Version: `0.1.0-edc<line>-SNAPSHOT`, line `0.18` or `1.0`. EDC is `compileOnly` 
 
 | | EDC 0.18.1 (dataspace-ecosystem issuer service) | EDC 1.0.0-RC9 (MDS issuer) |
 |---|---|---|
-| Coordinates | `org.eona-x.edc:legal-person-attestation-{api,store-sql}:0.1.0-edc0.18-SNAPSHOT` | `org.eona-x.edc:legal-person-attestation-{api,store-sql}:0.1.0-edc1.0-SNAPSHOT` |
+| Coordinates | `eu.eona-x.edc:legal-person-attestation-{api,store-sql}:0.1.0-edc0.18-SNAPSHOT` | `eu.eona-x.edc:legal-person-attestation-{api,store-sql}:0.1.0-edc1.0-SNAPSHOT` |
 | Admin path | `/v1beta/participants/{participantContextId}/attestation-legal-person` | `/v1/participants/{participantContextId}/attestation-legal-person` |
 | Credential definition template | two definitions (`VC1_0_JWT`, `VC2_0_JOSE`) | one definition, no `format`: it takes the format of the issuer DCP profile |
 
 For each host, in the issuer-service launcher:
 
 ```kotlin
-runtimeOnly("org.eona-x.edc:legal-person-attestation-api:<version>")        // admin API + in-memory store
-runtimeOnly("org.eona-x.edc:legal-person-attestation-store-sql:<version>")  // optional, replaces the in-memory store
+runtimeOnly("eu.eona-x.edc:legal-person-attestation-api:<version>")        // admin API + in-memory store
+runtimeOnly("eu.eona-x.edc:legal-person-attestation-store-sql:<version>")  // optional, replaces the in-memory store
 ```
 
 The artifacts come from the GitLab package registry of this project, or `mavenLocal()` after `./gradlew publishToMavenLocal` (`-PedcLine=1.0` for the 1.0 line).
