@@ -6,7 +6,7 @@ val edcLine = providers.gradleProperty("edcLine").getOrElse("0.18")
 val baseVersion = providers.gradleProperty("baseVersion").get()
 
 allprojects {
-    group = "org.eona-x.edc"
+    group = "eu.eona-x.edc"
     version = "$baseVersion-edc$edcLine-SNAPSHOT"
 }
 
