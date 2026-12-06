@@ -45,6 +45,10 @@ subprojects {
         testLogging { events("failed", "skipped") }
     }
 
+    if (project.name == "integration-tests") {
+        tasks.withType<AbstractPublishToMaven>().configureEach { enabled = false }
+    }
+
     extensions.configure<PublishingExtension> {
         publications {
             create<MavenPublication>("maven") {

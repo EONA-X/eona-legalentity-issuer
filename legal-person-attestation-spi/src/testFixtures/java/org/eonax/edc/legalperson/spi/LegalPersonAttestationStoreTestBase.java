@@ -2,6 +2,7 @@ package org.eonax.edc.legalperson.spi;
 
 import org.eclipse.edc.spi.query.Criterion;
 import org.eclipse.edc.spi.query.QuerySpec;
+import org.eclipse.edc.spi.query.SortOrder;
 import org.eclipse.edc.spi.result.StoreFailure;
 import org.eclipse.edc.spi.result.StoreResult;
 import org.junit.jupiter.api.Nested;
@@ -140,6 +141,33 @@ public abstract class LegalPersonAttestationStoreTestBase {
             var spec = QuerySpec.Builder.newInstance().sortField("holderId").offset(1).limit(1).build();
 
             assertThat(getStore().query(spec)).extracting(LegalPersonAttestation::id).containsExactly("p3");
+        }
+    }
+
+    @Nested
+    class QuerySorting {
+        private void saveThree() {
+            getStore().save(new LegalPersonAttestation("s1", "did:web:c", "C", RegistrationNumberType.LEI, "1", "FR", "FR"));
+            getStore().save(new LegalPersonAttestation("s2", "did:web:a", "A", RegistrationNumberType.LEI, "2", "FR", "FR"));
+            getStore().save(new LegalPersonAttestation("s3", "did:web:b", "B", RegistrationNumberType.LEI, "3", "FR", "FR"));
+        }
+
+        @Test
+        void shouldSortAscending() {
+            saveThree();
+            var spec = QuerySpec.Builder.newInstance().sortField("holderId").sortOrder(SortOrder.ASC).build();
+
+            assertThat(getStore().query(spec)).extracting(LegalPersonAttestation::holderId)
+                    .containsExactly("did:web:a", "did:web:b", "did:web:c");
+        }
+
+        @Test
+        void shouldSortDescending() {
+            saveThree();
+            var spec = QuerySpec.Builder.newInstance().sortField("holderId").sortOrder(SortOrder.DESC).build();
+
+            assertThat(getStore().query(spec)).extracting(LegalPersonAttestation::holderId)
+                    .containsExactly("did:web:c", "did:web:b", "did:web:a");
         }
     }
 

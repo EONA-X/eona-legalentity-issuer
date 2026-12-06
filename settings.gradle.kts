@@ -27,3 +27,5 @@ dependencyResolutionManagement {
 include(":legal-person-attestation-spi")
 include(":legal-person-attestation-api")
 include(":legal-person-attestation-store-sql")
+
+include(":integration-tests")
