@@ -165,19 +165,23 @@ class AttestationSourceChainIntegrationTest {
     }
 
     /**
-     * The lines differ: IdentityHub 0.18 returns a null result for a holder without row (the pipeline then fails with a
-     * NullPointerException on putAll), IdentityHub 1.0 returns an empty map, or a failure when the definition says
-     * required. Either way no claim is produced.
+     * The template marks the attestation required. IdentityHub 1.0 then refuses a holder without row with an explicit
+     * failure. IdentityHub 0.18 ignores the flag and returns a null result, which the pipeline would put in a
+     * putAll (NullPointerException): create the row before the holder asks for the credential.
      */
     @Test
-    void shouldProduceNoClaims_forAHolderWithoutAttestation() {
+    void shouldRefuseAHolderWithoutAttestation_onIdentityHub10_andReturnNullOn018() {
         store.save(new LegalPersonAttestation("a3", HOLDER, "ACME", RegistrationNumberType.EORI, "FR123", "FR", "FR"));
 
         var attestation = source.execute(contextOf("did:web:unknown.example"));
 
-        assertThat(attestation.succeeded()).isTrue();
-        var content = attestation.getContent();
-        assertThat(content == null || content.isEmpty()).as("no row means null (0.18) or empty (1.0), got %s", content).isTrue();
+        if ("/v1".equals(System.getProperty("expectedApiVersion"))) {
+            assertThat(attestation.failed()).isTrue();
+            assertThat(attestation.getFailureDetail()).contains("did:web:unknown.example");
+        } else {
+            assertThat(attestation.succeeded()).isTrue();
+            assertThat(attestation.getContent()).isNull();
+        }
     }
 
     @Test
