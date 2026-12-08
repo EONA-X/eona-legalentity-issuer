@@ -47,9 +47,3 @@ R8 relies on the issuer service. On IdentityHub 0.18.1 a holder without a row en
 (a `NullPointerException` in `AttestationPipelineImpl.evaluate`), and the `required` flag of the attestation
 definition has no effect. On 1.0.0-RC9 the pipeline fails explicitly, naming the holder, when the attestation
 definition has `required: true`. The credential definition templates of the module set `required: true`.
-
-## Instances
-
-An issuer that adopts this procedure registers its own version with its roles, evidence rules and intervals. The
-EONA-X authority's version is registered in `eona-x/eona-architecture-decision-records`,
-`docs/procedures/legal-entity-credential-verification.md`.
