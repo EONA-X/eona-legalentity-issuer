@@ -14,7 +14,7 @@ Design: two ADRs, "Shared issuer-service module for the Gaia-X-shaped legal iden
 | `legal-entity-attestation-api` | Admin API on the `ISSUERADMIN` context, validation, in-memory default store, credential definition template (`credential-definitions/legal-entity.json`) |
 | `legal-entity-attestation-store-sql` | Postgres store, `legal-entity-attestation-schema.sql` (bootstrapper), Flyway DDL copy `legal-entity/legal-entity-attestation.sql` |
 
-Group id `eu.eona-x.edc`, packages `org.eonax.edc.legalentity`. Only `org.eclipse.edc` SPI is used.
+Group id `eu.eona-x.edc`, packages `eu.eonax.edc.legalentity`. Only `org.eclipse.edc` SPI is used.
 
 ## Claims
 
