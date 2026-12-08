@@ -17,9 +17,9 @@
   </g>
   <g font-weight="600" fill="#111" text-anchor="middle" font-size="12">
     <text x="68" y="114">Applicant</text>
-    <text x="68" y="231">EONA-X</text><text x="68" y="246">authority</text>
+    <text x="68" y="231">Issuer</text><text x="68" y="246">(reviewer)</text>
     <text x="68" y="355">Registry</text><text x="68" y="370">services</text>
-    <text x="68" y="479">Issuer</text><text x="68" y="494">service</text>
+    <text x="68" y="479">Issuer</text><text x="68" y="494">system</text>
   </g>
 
   <!-- connectors -->
@@ -60,7 +60,7 @@
     <text x="250" y="108">Submit request</text><text x="250" y="123">with company data</text>
     <text x="250" y="232">Check completeness</text><text x="250" y="247">and DID control</text>
     <text x="250" y="356">Query the registry</text><text x="250" y="371">VAT, LEI or EORI</text>
-    <text x="570" y="232">Operator reviews</text><text x="570" y="247">mandate, evidence</text>
+    <text x="570" y="232">Reviewer checks</text><text x="570" y="247">mandate, evidence</text>
     <text x="640" y="480">Write attestation</text><text x="640" y="495">row for holder DID</text>
     <text x="430" y="480">Issue credential</text><text x="430" y="495">LegalEntityCredential</text>
   </g>
