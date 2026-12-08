@@ -1,7 +1,7 @@
-# Minimal verification procedure for the LegalPersonCredential
+# Minimal verification procedure for the LegalEntityCredential
 
-The EONA-X authority issues a `LegalPersonCredential` to a holder DID only if an attestation row exists for that DID
-(`legal_person_attestation`, one row per holder). The row is written only after this procedure approves the request.
+The EONA-X authority issues a `LegalEntityCredential` to a holder DID only if an attestation row exists for that DID
+(`legal_entity_attestation`, one row per holder). The row is written only after this procedure approves the request.
 
 ## Scope and limits
 
@@ -28,7 +28,7 @@ check fails (no active, consistent registration) or if the operator does not app
 | R3 | The registration number exists and is active in the authoritative registry for its type: `VAT_ID` in VIES, `LEI` in the GLEIF database (status `ISSUED`, not lapsed or retired), `EORI` in the EU EORI validation service. A number the registry does not know, or reports inactive, is rejected. |
 | R4 | When `name` is supplied, it matches the legal name the registry returns after normalization (case, punctuation, legal-form suffix). When the registry returns no name, the name is not asserted and the claim is left out. |
 | R5 | Each country code is an ISO 3166-1 alpha-2 code. It is consistent with the registry data where the registry provides it (LEI legal and headquarters address; the country prefix of `VAT_ID` and `EORI`). An inconsistency goes to the operator, not to automatic approval. |
-| R6 | An operator of the authority reviews the result of R2 to R5 and the applicant's mandate to represent the legal person, and records approve or reject with the operator identity and a timestamp. No automatic approval in the minimal procedure. |
+| R6 | An operator of the authority reviews the result of R2 to R5 and the applicant's mandate to represent the legal entity, and records approve or reject with the operator identity and a timestamp. No automatic approval in the minimal procedure. |
 | R7 | One attestation row per holder DID. A new request for a DID that already has a row replaces the row only after a new approval; the previous row stays in place until then. |
 | R8 | The attestation row is written only after approval (R6). A holder without a row is not issued the credential. |
 | R9 | Evidence is retained for each decision: registry queried, query timestamp, registry response (status and returned name and country), operator, decision, applicant mandate document reference. Retention period: see open questions. |
@@ -44,7 +44,7 @@ IdentityHub 1.0.0-RC9 the pipeline fails explicitly, naming the holder, when the
 
 | Result | Attestation row | Holder request | Credential |
 | --- | --- | --- | --- |
-| Approved (R6) | Written or replaced | Issued | `LegalPersonCredential` issued |
+| Approved (R6) | Written or replaced | Issued | `LegalEntityCredential` issued |
 | Rejected (R2 to R6) | None, or the previous row unchanged (R7) | Not issued | None |
 | Registry no longer reports the number as active (R10) | Deleted | A new request is not issued | Revoked |
 

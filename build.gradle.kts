@@ -55,7 +55,7 @@ subprojects {
                 from(components["java"])
                 pom {
                     name.set(project.name)
-                    description.set("Issuer-service attestation for the Gaia-X-shaped LegalPersonCredential (Eclipse EDC IdentityHub)")
+                    description.set("Issuer-service attestation for the Gaia-X-shaped LegalEntityCredential (Eclipse EDC IdentityHub)")
                     licenses {
                         license {
                             name.set("Apache-2.0")

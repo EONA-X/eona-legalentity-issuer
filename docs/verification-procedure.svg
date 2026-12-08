@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 568" role="img" aria-label="Verification procedure for the LegalPersonCredential: no attestation row without an approved request" font-family="Helvetica, Arial, sans-serif" font-size="11.5">
-  <title>Verification procedure for the LegalPersonCredential</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 568" role="img" aria-label="Verification procedure for the LegalEntityCredential: no attestation row without an approved request" font-family="Helvetica, Arial, sans-serif" font-size="11.5">
+  <title>Verification procedure for the LegalEntityCredential</title>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#555"/></marker>
   </defs>
@@ -62,7 +62,7 @@
     <text x="250" y="356">Query the registry</text><text x="250" y="371">VAT, LEI or EORI</text>
     <text x="570" y="232">Operator reviews</text><text x="570" y="247">mandate, evidence</text>
     <text x="640" y="480">Write attestation</text><text x="640" y="495">row for holder DID</text>
-    <text x="430" y="480">Issue credential</text><text x="430" y="495">LegalPersonCredential</text>
+    <text x="430" y="480">Issue credential</text><text x="430" y="495">LegalEntityCredential</text>
   </g>
 
   <!-- gateways -->
