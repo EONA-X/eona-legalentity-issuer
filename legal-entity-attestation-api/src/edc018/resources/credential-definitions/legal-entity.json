@@ -1,0 +1,89 @@
+{
+  "_comment": "Provision with POST /v1beta/participants/{participantContextId}/attestations (attestationDefinition) and /credentialdefinitions (each credentialDefinitions entry). dataSourceName must match the datasource configured for the store. jsonSchemaUrl is a placeholder: the issuer service requires jsonSchema or jsonSchemaUrl, but neither generator emits it as credentialSchema (0.18.1, 1.0.0-RC9). The 0.18.1 credential definition API has no additionalContext field, so the VC2_0_JOSE token carries only the credentials v2 context; additionalContext is signed from IdentityHub 1.0.0-RC6. credentialSubject.id is set by the issuer service to the holder DID and must not be mapped.",
+  "attestationDefinition": {
+    "id": "legal-entity-attestation-def-1",
+    "attestationType": "database",
+    "configuration": {
+      "dataSourceName": "legalentity",
+      "tableName": "legal_entity_attestation",
+      "idColumn": "holder_id",
+      "required": true
+    }
+  },
+  "credentialDefinitions": [
+    {
+      "id": "legal-entity-credential-vc1",
+      "credentialType": "LegalEntityCredential",
+      "attestations": [
+        "legal-entity-attestation-def-1"
+      ],
+      "format": "VC1_0_JWT",
+      "validity": 315360000,
+      "jsonSchemaUrl": "https://example.com/schema/legal-entity-credential.json",
+      "mappings": [
+        {
+          "input": "name",
+          "output": "credentialSubject.name",
+          "required": false
+        },
+        {
+          "input": "registration_number_type",
+          "output": "credentialSubject.registrationNumber.type",
+          "required": true
+        },
+        {
+          "input": "registration_number_value",
+          "output": "credentialSubject.registrationNumber.value",
+          "required": true
+        },
+        {
+          "input": "legal_address_country_code",
+          "output": "credentialSubject.legalAddress.countryCode",
+          "required": true
+        },
+        {
+          "input": "headquarters_address_country_code",
+          "output": "credentialSubject.headquartersAddress.countryCode",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "legal-entity-credential-vc2",
+      "credentialType": "LegalEntityCredential",
+      "attestations": [
+        "legal-entity-attestation-def-1"
+      ],
+      "format": "VC2_0_JOSE",
+      "validity": 315360000,
+      "jsonSchemaUrl": "https://example.com/schema/legal-entity-credential.json",
+      "mappings": [
+        {
+          "input": "name",
+          "output": "credentialSubject.name",
+          "required": false
+        },
+        {
+          "input": "registration_number_type",
+          "output": "credentialSubject.registrationNumber.type",
+          "required": true
+        },
+        {
+          "input": "registration_number_value",
+          "output": "credentialSubject.registrationNumber.value",
+          "required": true
+        },
+        {
+          "input": "legal_address_country_code",
+          "output": "credentialSubject.legalAddress.countryCode",
+          "required": true
+        },
+        {
+          "input": "headquarters_address_country_code",
+          "output": "credentialSubject.headquartersAddress.countryCode",
+          "required": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,9 +1,9 @@
 // Runs the module against the real IdentityHub issuer-service classes (attestation source, claims mapper) and Postgres.
 // Needs Docker (Testcontainers): run with ./gradlew :integration-tests:test -DincludeTags=PostgresqlIntegrationTest
 dependencies {
-    testImplementation(project(":legal-person-attestation-spi"))
-    testImplementation(project(":legal-person-attestation-api"))
-    testImplementation(project(":legal-person-attestation-store-sql"))
+    testImplementation(project(":legal-entity-attestation-spi"))
+    testImplementation(project(":legal-entity-attestation-api"))
+    testImplementation(project(":legal-entity-attestation-store-sql"))
     testImplementation(libs.edc.issuerservice.db.attestations)
     testImplementation(libs.edc.issuerservice.issuance)
     testImplementation(libs.edc.issuerservice.issuance.spi)

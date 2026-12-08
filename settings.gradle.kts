@@ -1,4 +1,4 @@
-rootProject.name = "eona-legalperson-issuer"
+rootProject.name = "eona-legalentity-issuer"
 
 pluginManagement {
     repositories {
@@ -24,8 +24,8 @@ dependencyResolutionManagement {
     }
 }
 
-include(":legal-person-attestation-spi")
-include(":legal-person-attestation-api")
-include(":legal-person-attestation-store-sql")
+include(":legal-entity-attestation-spi")
+include(":legal-entity-attestation-api")
+include(":legal-entity-attestation-store-sql")
 
 include(":integration-tests")

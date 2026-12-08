@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 568" role="img" aria-label="Verification procedure for the LegalEntityCredential: no attestation row without an approved request" font-family="Helvetica, Arial, sans-serif" font-size="11.5">
+  <title>Verification procedure for the LegalEntityCredential</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#555"/></marker>
+  </defs>
+  <rect width="760" height="568" fill="#fff"/>
+  <text x="24" y="30" font-size="15" font-weight="600" fill="#111">No attestation row is written before the request is approved</text>
+
+  <!-- lanes -->
+  <g stroke="#bbb" fill="none">
+    <rect x="24" y="48" width="712" height="124"/><rect x="24" y="172" width="712" height="124"/>
+    <rect x="24" y="296" width="712" height="124"/><rect x="24" y="420" width="712" height="124"/>
+  </g>
+  <g fill="#eef2f6" stroke="#bbb">
+    <rect x="24" y="48" width="88" height="124"/><rect x="24" y="172" width="88" height="124"/>
+    <rect x="24" y="296" width="88" height="124"/><rect x="24" y="420" width="88" height="124"/>
+  </g>
+  <g font-weight="600" fill="#111" text-anchor="middle" font-size="12">
+    <text x="68" y="114">Applicant</text>
+    <text x="68" y="231">Issuer</text><text x="68" y="246">(reviewer)</text>
+    <text x="68" y="355">Registry</text><text x="68" y="370">services</text>
+    <text x="68" y="479">Issuer</text><text x="68" y="494">system</text>
+  </g>
+
+  <!-- connectors -->
+  <g fill="none" stroke="#555" stroke-width="1.25">
+    <path d="M162 110H182" marker-end="url(#arrow)"/>
+    <path d="M250 134V210" marker-end="url(#arrow)"/>
+    <path d="M250 258V334" marker-end="url(#arrow)"/>
+    <path d="M318 358H400V270" marker-end="url(#arrow)"/>
+    <path d="M436 234H502" marker-end="url(#arrow)"/>
+    <path d="M638 234H664" marker-end="url(#arrow)"/>
+    <path d="M400 198V124" marker-end="url(#arrow)"/>
+    <path d="M700 198V124" marker-end="url(#arrow)"/>
+    <path d="M700 270V458" marker-end="url(#arrow)"/>
+    <path d="M572 482H510" marker-end="url(#arrow)"/>
+    <path d="M350 482H304" marker-end="url(#arrow)"/>
+  </g>
+
+  <!-- events -->
+  <circle cx="150" cy="110" r="12" fill="#fff" stroke="#555" stroke-width="1.5"/>
+  <text x="150" y="138" text-anchor="middle" fill="#555">Start</text>
+  <circle cx="400" cy="110" r="14" fill="#fff" stroke="#c0392b" stroke-width="3"/>
+  <text x="400" y="84" text-anchor="middle" fill="#111">Rejected</text>
+  <circle cx="700" cy="110" r="14" fill="#fff" stroke="#c0392b" stroke-width="3"/>
+  <text x="700" y="84" text-anchor="middle" fill="#111">Rejected</text>
+  <circle cx="290" cy="482" r="14" fill="#fff" stroke="#1f6feb" stroke-width="3"/>
+  <text x="290" y="514" text-anchor="middle" fill="#111">Credential issued</text>
+
+  <!-- tasks -->
+  <g fill="#fff" stroke="#555" stroke-width="1.25">
+    <rect x="182" y="86" width="136" height="48" rx="8"/>
+    <rect x="182" y="210" width="136" height="48" rx="8"/>
+    <rect x="182" y="334" width="136" height="48" rx="8"/>
+    <rect x="502" y="210" width="136" height="48" rx="8"/>
+    <rect x="572" y="458" width="136" height="48" rx="8"/>
+  </g>
+  <rect x="350" y="458" width="160" height="48" rx="8" fill="#e8f0fe" stroke="#1f6feb" stroke-width="2"/>
+  <g fill="#111" text-anchor="middle">
+    <text x="250" y="108">Submit request</text><text x="250" y="123">with company data</text>
+    <text x="250" y="232">Check completeness</text><text x="250" y="247">and DID control</text>
+    <text x="250" y="356">Query the registry</text><text x="250" y="371">VAT, LEI or EORI</text>
+    <text x="570" y="232">Reviewer checks</text><text x="570" y="247">mandate, evidence</text>
+    <text x="640" y="480">Write attestation</text><text x="640" y="495">row for holder DID</text>
+    <text x="430" y="480">Issue credential</text><text x="430" y="495">LegalEntityCredential</text>
+  </g>
+
+  <!-- gateways -->
+  <g fill="#fff" stroke="#555" stroke-width="1.25">
+    <polygon points="364,234 400,198 436,234 400,270"/>
+    <polygon points="664,234 700,198 736,234 700,270"/>
+  </g>
+  <g fill="#111" font-size="11.5">
+    <text x="392" y="186" text-anchor="end">Active, consistent?</text>
+    <text x="692" y="186" text-anchor="end">Approved?</text>
+  </g>
+  <g fill="#555" font-size="11.5">
+    <text x="469" y="226" text-anchor="middle">yes</text>
+    <text x="408" y="160">no</text>
+    <text x="708" y="160">no</text>
+    <text x="708" y="320">yes</text>
+  </g>
+</svg>
