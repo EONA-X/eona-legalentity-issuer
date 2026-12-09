@@ -51,7 +51,7 @@ Holder check on `POST` and `PUT`, after field validation: the holder with `holde
 
 Version: `0.1.0-edc<line>-SNAPSHOT`, line `0.18` or `1.0`. EDC is `compileOnly` in the modules: the host runtime provides it, the POMs pull no EDC artifact.
 
-| | EDC 0.18.1 (dataspace-ecosystem issuer service) | EDC 1.0.0-RC9 (MDS issuer) |
+| | EDC 0.18.1 | EDC 1.0.0-RC9 |
 |---|---|---|
 | Coordinates | `eu.eona-x.edc:legal-entity-attestation-{api,store-sql}:0.1.0-edc0.18-SNAPSHOT` | `eu.eona-x.edc:legal-entity-attestation-{api,store-sql}:0.1.0-edc1.0-SNAPSHOT` |
 | Admin path | `/v1beta/participants/{participantContextId}/attestation-legal-entity` | `/v1/participants/{participantContextId}/attestation-legal-entity` |
@@ -82,8 +82,8 @@ Provision the definitions from `credential-definitions/legal-entity.json` (the t
 
 ## Observed credentials
 
-- EDC 1.0.0-RC9 (MDS issuer, end-to-end): format `VC2_0_JOSE`, `@context` contains only the credentials v2 context, `credentialSchema` is empty.
-- EDC 0.18.1 (dataspace-ecosystem issuer, end-to-end): `VC1_0_JWT` exercised.
+- EDC 1.0.0-RC9 (end-to-end): format `VC2_0_JOSE`, `@context` contains only the credentials v2 context, `credentialSchema` is empty.
+- EDC 0.18.1 (end-to-end): `VC1_0_JWT` exercised.
 
 ## Known limits with IdentityHub 0.18.1
 
